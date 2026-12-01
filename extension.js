@@ -2,6 +2,7 @@ import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
+import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
@@ -41,6 +42,9 @@ class LogoMenuMenuButton extends PanelMenu.Button {
             y_align: Clutter.ActorAlign.CENTER,
             style_class: 'menu-button-label',
         });
+        // Keep the panel stable with long text: one line, ellipsized at the end.
+        this.label.clutter_text.single_line_mode = true;
+        this.label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
 
         this._buttonBox = new St.BoxLayout({
             style_class: 'panel-status-menu-box',

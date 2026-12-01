@@ -227,6 +227,8 @@ export const LogoMenuIconsPage = GObject.registerClass(class LogoMenuIconsWidget
         });
         this._settings.bind('menu-button-label-text', labelTextRow,
             'text', Gio.SettingsBindFlags.DEFAULT);
+        this._settings.bind('show-menu-button-label', labelTextRow,
+            'sensitive', Gio.SettingsBindFlags.GET);
 
         // iconGroup
         symbolicIconGroup.add(symbolicIconsRow);

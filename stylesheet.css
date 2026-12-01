@@ -10,4 +10,5 @@
 
 .menu-button-label {
 	padding-left: 4px;
+	max-width: 15em;
 }
